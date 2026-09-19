@@ -91,7 +91,8 @@ export async function saveBookMetadata(folderPath: string, bookId: number, bookT
     const metadataPath = `${folderPath}/metadata.md`;
     const metadataContent = `---\n` +
         `id: ${bookId}\n` +
-        `title: ${bookTitle}\n` +
+        // 콜론, 따옴표, 줄바꿈 등이 제목에 있어도 유효한 YAML 문자열로 저장한다.
+        `title: ${JSON.stringify(bookTitle)}\n` +
         `---\n`;
 
     const existingFile = this.app.vault.getAbstractFileByPath(metadataPath);
